@@ -116,10 +116,10 @@ double Frame<T, n>::quality_measure(const std::vector<T>& v) {
             int union_count = 0;
             
             for (int j {0}; j<n; j++) {
-                if (d[j] && v[i]) {
+                if (d[j] && v[j]) {
                     intersection++;
                     union_count++;
-                } else if (d[j] || v[i]) {
+                } else if (d[j] || v[j]) {
                     union_count++;
                 }
             }
@@ -145,7 +145,6 @@ double Frame<T, n>::quality_measure(const std::vector<T>& v) {
         }
         return max_q;
     }
-    
 }
 
 #include "Frame.cpp"

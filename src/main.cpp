@@ -1,7 +1,9 @@
 #include <iostream>
 #include <cmath>
+#include <iomanip>
 #include "Frame3D.hpp"
 #include "MinimalFrame.hpp"
+#include "PrimitiveFrame.hpp"
 #include <vector>
 
 int main(){
@@ -85,6 +87,7 @@ int main(){
     std::cout << "MF3" << std::endl;
     std::cout << "V1 : " << quality_m_f3_v1 << std::endl;
     std::cout << "V2 : " << quality_m_f3_v2 << std::endl;
+    std::cout << std::endl;
 
     Frame<bool, 4> frame4 = Frame<bool, 4>();
 
@@ -113,9 +116,42 @@ int main(){
 
     std::cout << "MF4" << std::endl;
     std::cout << "V17 : " << quality_m_f4_v17 << std::endl;
+    std::cout << std::endl;
 
     std::cout << "MF5" << std::endl;
     std::cout << "V17 : " << quality_m_f5_v17 << std::endl;
+    std::cout << std::endl;
+
+    PrimitiveFrame<2> primitive_frame = PrimitiveFrame<2>(3);
+
+    for(int i {-3}; i<=3; i++) {
+        for(int j{-3}; j<=3; j++) {
+            std::vector<int> vec = {i,j};
+            primitive_frame.add(vec);
+        }
+    }
+
+    std::vector<int> vec18 = {-2,2};
+
+    double primitive_quality_mesure_1 = primitive_frame.quality_measure(vec18);
+
+    std::cout << "PRIMITIVE 1 : " << primitive_quality_mesure_1 << std::endl;
+
+    std::vector<int> vec19 = {1,0};
+    std::vector<int> vec20 = {-1,0};
+    std::vector<int> vec21 = {0,1};
+    std::vector<int> vec22 = {0,-1};
+
+    PrimitiveFrame<2> primitive_frame2 = PrimitiveFrame<2>(3);
+
+    primitive_frame2.add(vec19);
+    primitive_frame2.add(vec20);
+    primitive_frame2.add(vec21);
+    primitive_frame2.add(vec22);
+
+    double primitive_quality_mesure_2 = primitive_frame2.quality_measure(vec18);
+
+    std::cout << "PRIMITIVE 2 : " << primitive_quality_mesure_2 << std::endl;
 
     return 0;
 }

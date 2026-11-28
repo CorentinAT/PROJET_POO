@@ -47,13 +47,6 @@ template <int n> class PrimitiveFrame : public Frame<int, n> {
                     throw AddPrimitiveFrameException();
                 }
             }
-
-            if (vec.size() == n &&
-                std::all_of(vec.begin(), vec.end(), [](int value) { return value == 0; })) {
-                std::cout << "Le vecteur nul ne peut pas être ajouté à une PrimitiveFrame."
-                          << std::endl;
-                return;
-            }
             
             std::vector<int> primitive_vec;
             copy(vec.begin(), vec.end(), back_inserter(primitive_vec));

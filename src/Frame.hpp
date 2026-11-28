@@ -146,5 +146,3 @@ double Frame<T, n>::quality_measure(const std::vector<T>& v) {
         return max_q;
     }
 }
-
-#include "Frame.cpp"

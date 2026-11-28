@@ -53,14 +53,29 @@ int main(){
     std::cout << "V2 : " << quality_m_f1_v2 << std::endl;
     std::cout << std::endl;
 
+    std::cout << "F1 (normalisé)" << std::endl;
+    std::cout << "V1 : " << quality_m_f1_v1 / frame1.size() << std::endl;
+    std::cout << "V2 : " << quality_m_f1_v2 / frame1.size() << std::endl;
+    std::cout << std::endl;
+
     std::cout << "F2" << std::endl;
     std::cout << "V1 : " << quality_m_f2_v1 << std::endl;
     std::cout << "V2 : " << quality_m_f2_v2 << std::endl;
     std::cout << std::endl;
 
+    std::cout << "F2 (normalisé)" << std::endl;
+    std::cout << "V1 : " << quality_m_f2_v1 / frame2.size() << std::endl;
+    std::cout << "V2 : " << quality_m_f2_v2 / frame2.size() << std::endl;
+    std::cout << std::endl;
+
     std::cout << "F3" << std::endl;
     std::cout << "V1 : " << quality_m_f3_v1 << std::endl;
     std::cout << "V2 : " << quality_m_f3_v2 << std::endl;
+    std::cout << std::endl;
+
+    std::cout << "F3 (normalisé)" << std::endl;
+    std::cout << "V1 : " << quality_m_f3_v1 / frame3.size() << std::endl;
+    std::cout << "V2 : " << quality_m_f3_v2 / frame3.size() << std::endl;
     std::cout << std::endl;
 
     MinimalFrame<double, 3> mf1 = MinimalFrame<double, 3>(frame1);
@@ -114,18 +129,29 @@ int main(){
     double quality_m_f4_v17 = frame4.quality_measure(vec17);
     double quality_m_f5_v17 = frame5.quality_measure(vec17);
 
-    std::cout << "MF4" << std::endl;
+    std::cout << "MFBOOL1" << std::endl;
     std::cout << "V17 : " << quality_m_f4_v17 << std::endl;
     std::cout << std::endl;
 
-    std::cout << "MF5" << std::endl;
+    std::cout << "MFBOOL1 (normalisé)" << std::endl;
+    std::cout << "V17 : " << quality_m_f4_v17 / frame4.size() << std::endl;
+    std::cout << std::endl;
+
+    std::cout << "MFBOOL2" << std::endl;
     std::cout << "V17 : " << quality_m_f5_v17 << std::endl;
+    std::cout << std::endl;
+
+    std::cout << "MFBOOL2 (normalisé)" << std::endl;
+    std::cout << "V17 : " << quality_m_f5_v17 / frame5.size() << std::endl;
     std::cout << std::endl;
 
     PrimitiveFrame<2> primitive_frame = PrimitiveFrame<2>(3);
 
     for(int i {-3}; i<=3; i++) {
         for(int j{-3}; j<=3; j++) {
+            if(i == 0 && j == 0) {
+                continue;
+            }
             std::vector<int> vec = {i,j};
             primitive_frame.add(vec);
         }
@@ -136,6 +162,7 @@ int main(){
     double primitive_quality_mesure_1 = primitive_frame.quality_measure(vec18);
 
     std::cout << "PRIMITIVE 1 : " << primitive_quality_mesure_1 << std::endl;
+    std::cout << "PRIMITIVE 1 (normalisé) : " << primitive_quality_mesure_1 / primitive_frame.size() << std::endl;
 
     std::vector<int> vec19 = {1,0};
     std::vector<int> vec20 = {-1,0};
@@ -152,6 +179,7 @@ int main(){
     double primitive_quality_mesure_2 = primitive_frame2.quality_measure(vec18);
 
     std::cout << "PRIMITIVE 2 : " << primitive_quality_mesure_2 << std::endl;
+    std::cout << "PRIMITIVE 2 (normalisé) : " << primitive_quality_mesure_2 / primitive_frame2.size() << std::endl;
 
     return 0;
 }
